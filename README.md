@@ -1,16 +1,19 @@
 # Microsoft Fabric Retail Lakehouse
 
-A Fabric-ready retail analytics project built around a small, reproducible local dataset. The project demonstrates how a Data Engineer can design a **Bronze/Silver/Gold lakehouse** that maps naturally to Microsoft Fabric while keeping a local fallback for code review and testing.
+Retail orders move from raw files to clean tables to a daily sales summary, laid out the way you would build it in Microsoft Fabric. The same steps run on a laptop with Pandas and Parquet, so you can check the logic without a Fabric subscription.
 
-> **Certification status:** Microsoft Fabric Data Engineer Associate — **DP-700 Candidate / Certification in Progress**. This repository does not claim that the certification has already been earned.
+I hold the Microsoft Fabric Data Engineer Associate certification (DP-700). This is the lakehouse part of it as something you can open and run. It has not been deployed to a live Fabric tenant.
 
-## Why Microsoft Fabric matters
+Daily sales after a run on 500 generated orders:
 
-Microsoft Fabric is a SaaS analytics platform that brings data ingestion, data engineering, data science, real-time intelligence, data warehousing, databases, and reporting into one integrated environment. Its shared storage foundation, OneLake, reduces the need to copy data between disconnected workloads. For a Data Engineer, the value is not only learning another cloud service: it is learning how ingestion, lakehouse storage, Spark transformation, orchestration, governance, and BI serving fit into one operating model.
+| order_date | country | completed_orders | revenue | units_sold | average_order_value |
+| --- | --- | ---: | ---: | ---: | ---: |
+| 2025-01-01 | EG | 14 | 1308.50 | 33 | 93.46 |
+| 2025-01-01 | SA | 7 | 683.00 | 18 | 97.57 |
+| 2025-01-02 | EG | 14 | 1320.00 | 35 | 94.29 |
+| 2025-01-02 | SA | 7 | 681.50 | 17 | 97.36 |
 
-The official Microsoft overview describes Fabric as an end-to-end analytics platform built around integrated workloads and OneLake [1]. The lakehouse combines data-lake scalability with warehouse-style querying [2]. This project translates those ideas into artifacts that can be opened in a Fabric workspace and also tested locally.
-
-## What this project demonstrates
+## What is in here
 
 | Capability | Project artifact |
 | --- | --- |
@@ -21,7 +24,6 @@ The official Microsoft overview describes Fabric as an end-to-end analytics plat
 | Data quality | `src/quality.py` and tests for schema, uniqueness, and revenue reconciliation |
 | Local reproducibility | `python -m src.pipeline` using Pandas and Parquet |
 | Power BI serving | `powerbi/DIRECT_LAKE_SETUP.md` and `powerbi/measures.dax` |
-| DP-700 preparation | Documentation connects each artifact to ingestion, transformation, orchestration, and serving concepts |
 
 ## Architecture
 
@@ -53,13 +55,13 @@ The local run creates Parquet outputs and a quality report. No Azure subscriptio
 
 ## Power BI Direct Lake
 
-The `powerbi/` folder contains the practical setup guide and DAX measures for a recruiter-ready Power BI report. In a real Fabric workspace, create the semantic model from the Gold Delta table and choose **Direct Lake on OneLake**. The report design includes Executive Pulse, Market Detail, and Data Reliability pages. The repository does not claim that a tenant or report was deployed; it provides the exact artifacts and steps needed to reproduce that connection.
+The `powerbi/` folder contains the practical setup guide and DAX measures for the Power BI report. In a real Fabric workspace, create the semantic model from the Gold Delta table and choose **Direct Lake on OneLake**. The report design includes Executive Pulse, Market Detail, and Data Reliability pages.
 
 ## How to open it in Microsoft Fabric
 
-Create a Fabric workspace and a Lakehouse, then upload the files from `data/` into the Files area. The two Python notebook sources are intentionally written in a notebook-friendly style: copy their cells into Fabric notebooks, replace the local paths with Lakehouse `Files/` and `Tables/` paths, and use Spark DataFrames for Delta tables. The pipeline JSON is a design artifact for mapping the same dependency graph to a Fabric Data Factory pipeline; it is not falsely presented as a deployed tenant export.
+Create a Fabric workspace and a Lakehouse, then upload the files from `data/` into the Files area. The two Python notebook sources are intentionally written in a notebook-friendly style: copy their cells into Fabric notebooks, replace the local paths with Lakehouse `Files/` and `Tables/` paths, and use Spark DataFrames for Delta tables. The pipeline JSON is a design artifact for mapping the same dependency graph to a Fabric Data Factory pipeline.
 
-A practical Fabric implementation would use a workspace with separate Bronze, Silver, and Gold Lakehouses for stronger ownership and access boundaries. The official medallion guidance is linked in [3].
+A practical Fabric implementation would use a workspace with separate Bronze, Silver, and Gold Lakehouses for stronger ownership and access boundaries.
 
 ## Repository layout
 
@@ -81,14 +83,7 @@ tests/
   test_pipeline.py
 ```
 
-## References
+## Further reading
 
-[1] [What is Microsoft Fabric? — Microsoft Learn](https://learn.microsoft.com/en-us/fabric/fundamentals/microsoft-fabric-overview)
-
-[2] [What is a lakehouse? — Microsoft Learn](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview)
-
-[3] [Implement medallion lakehouse architecture in OneLake — Microsoft Learn](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)
-
-[4] [Study guide for Exam DP-700 — Microsoft Learn](https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/dp-700)
-
-[5] [Implement data engineering solutions using Microsoft Fabric — Microsoft Learn](https://learn.microsoft.com/en-us/training/courses/dp-700t00)
+- [What is a lakehouse?](https://learn.microsoft.com/en-us/fabric/data-engineering/lakehouse-overview)
+- [Medallion architecture in OneLake](https://learn.microsoft.com/en-us/fabric/onelake/onelake-medallion-lakehouse-architecture)
